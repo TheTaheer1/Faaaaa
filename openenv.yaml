@@ -1,0 +1,31 @@
+name: prreview-env
+description: Code Review & Pull Request QA Simulator
+version: 1.0.0
+tasks:
+  - id: "task-1"
+    name: "Simple Style + Minor Logic Bug"
+    complexity: "easy"
+  - id: "task-2"
+    name: "Backend API Bug"
+    complexity: "medium"
+  - id: "task-3"
+    name: "Cross-Stack Hidden Security Bug"
+    complexity: "hard"
+observation_space:
+  type: json
+  schema: |
+    {
+      "pr_id": "string",
+      "title": "string",
+      "description": "string",
+      "changed_files": ["string"],
+      "unified_diff": "string",
+      "code_context": {"string": "string"},
+      "test_results": "string",
+      "ci_status": "string",
+      "lint_errors": ["string"],
+      "security_warnings": ["string"],
+      "prior_review_comments": ["string"],
+      "available_actions": ["string"],
+      "step_count": "integer"
+    }
